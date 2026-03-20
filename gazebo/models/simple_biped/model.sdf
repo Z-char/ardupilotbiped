@@ -1,0 +1,553 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="simple_humanoid">
+    <pose>0 0 0.70 0 0 0</pose>
+    <static>false</static>
+
+    <!-- =========================
+         TORSO
+         ========================= -->
+    <link name="torso">
+      <pose relative_to="__model__">0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>5.0</mass>
+        <inertia>
+          <ixx>0.05</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.05</iyy>
+          <iyz>0</iyz>
+          <izz>0.03</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="torso_visual">
+        <geometry>
+          <box>
+            <size>0.2 0.25 0.3</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="torso_collision">
+        <geometry>
+          <box>
+            <size>0.2 0.25 0.3</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <sensor name="imu_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <visualize>true</visualize>
+      </sensor>
+    </link>
+
+    <!-- =========================
+         LEFT LEG
+         ========================= -->
+    <link name="left_thigh">
+      <pose relative_to="torso">0 0.12 -0.30 0 0 0</pose>
+      <inertial>
+        <mass>1.5</mass>
+        <inertia>
+          <ixx>0.012</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.012</iyy>
+          <iyz>0</iyz>
+          <izz>0.002</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="left_thigh_visual">
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.3</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="left_thigh_collision">
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.3</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+
+    <link name="left_shin">
+      <pose relative_to="left_thigh">0 0 -0.30 0 0 0</pose>
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.008</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.008</iyy>
+          <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="left_shin_visual">
+        <geometry>
+          <box>
+            <size>0.04 0.04 0.3</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="left_shin_collision">
+        <geometry>
+          <box>
+            <size>0.04 0.04 0.3</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+
+    <link name="left_foot">
+      <pose relative_to="left_shin">0 0 -0.175 0 0 0</pose>
+      <inertial>
+        <mass>0.5</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.002</iyy>
+          <iyz>0</iyz>
+          <izz>0.002</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="left_foot_visual">
+        <geometry>
+          <box>
+            <size>0.2 0.1 0.05</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="left_foot_collision">
+        <geometry>
+          <box>
+            <size>0.2 0.1 0.05</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+
+    <!-- =========================
+         RIGHT LEG
+         ========================= -->
+    <link name="right_thigh">
+      <pose relative_to="torso">0 -0.12 -0.30 0 0 0</pose>
+      <inertial>
+        <mass>1.5</mass>
+        <inertia>
+          <ixx>0.012</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.012</iyy>
+          <iyz>0</iyz>
+          <izz>0.002</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="right_thigh_visual">
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.3</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="right_thigh_collision">
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.3</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+
+    <link name="right_shin">
+      <pose relative_to="right_thigh">0 0 -0.30 0 0 0</pose>
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.008</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.008</iyy>
+          <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="right_shin_visual">
+        <geometry>
+          <box>
+            <size>0.04 0.04 0.3</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="right_shin_collision">
+        <geometry>
+          <box>
+            <size>0.04 0.04 0.3</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+
+    <link name="right_foot">
+      <pose relative_to="right_shin">0 0 -0.175 0 0 0</pose>
+      <inertial>
+        <mass>0.5</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.002</iyy>
+          <iyz>0</iyz>
+          <izz>0.002</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="right_foot_visual">
+        <geometry>
+          <box>
+            <size>0.2 0.1 0.05</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="right_foot_collision">
+        <geometry>
+          <box>
+            <size>0.2 0.1 0.05</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+
+    <!-- =========================
+         JOINTS
+         ========================= -->
+    <joint name="left_hip" type="revolute">
+      <pose relative_to="left_thigh">0 0 0.15 0 0 0</pose>
+      <parent>torso</parent>
+      <child>left_thigh</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.0</lower>
+          <upper>1.0</upper>
+        </limit>
+        <dynamics>
+          <damping>0.2</damping>
+          <friction>0.05</friction>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <joint name="left_knee" type="revolute">
+      <pose relative_to="left_shin">0 0 0.15 0 0 0</pose>
+      <parent>left_thigh</parent>
+      <child>left_shin</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <damping>0.2</damping>
+          <friction>0.05</friction>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <joint name="left_ankle" type="revolute">
+      <pose relative_to="left_foot">0 0 0.025 0 0 0</pose>
+      <parent>left_shin</parent>
+      <child>left_foot</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.5</lower>
+          <upper>0.5</upper>
+        </limit>
+        <dynamics>
+          <damping>0.2</damping>
+          <friction>0.05</friction>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <joint name="right_hip" type="revolute">
+      <pose relative_to="right_thigh">0 0 0.15 0 0 0</pose>
+      <parent>torso</parent>
+      <child>right_thigh</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.0</lower>
+          <upper>1.0</upper>
+        </limit>
+        <dynamics>
+          <damping>0.2</damping>
+          <friction>0.05</friction>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <joint name="right_knee" type="revolute">
+      <pose relative_to="right_shin">0 0 0.15 0 0 0</pose>
+      <parent>right_thigh</parent>
+      <child>right_shin</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <damping>0.2</damping>
+          <friction>0.05</friction>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <joint name="right_ankle" type="revolute">
+      <pose relative_to="right_foot">0 0 0.025 0 0 0</pose>
+      <parent>right_shin</parent>
+      <child>right_foot</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.5</lower>
+          <upper>0.5</upper>
+        </limit>
+        <dynamics>
+          <damping>0.2</damping>
+          <friction>0.05</friction>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <!-- Joint state publisher -->
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+    </plugin>
+
+    <!-- =========================
+         ArduPilot bridge
+         Official-style:
+         COMMAND in ArduPilotPlugin
+         + JointPositionController systems
+         ========================= -->
+    <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
+      <!-- Port settings -->
+      <fdm_addr>127.0.0.1</fdm_addr>
+      <fdm_port_in>9002</fdm_port_in>
+      <connectionTimeoutMaxCount>10</connectionTimeoutMaxCount>
+      <lock_step>0</lock_step>
+      <no_time_sync>0</no_time_sync>
+
+      <!-- Frame conventions -->
+      <modelXYZToAirplaneXForwardZDown degrees="true">0 0 0 180 0 0</modelXYZToAirplaneXForwardZDown>
+      <gazeboXYZToNED degrees="true">0 0 0 180 0 90</gazeboXYZToNED>
+
+      <!-- Sensors -->
+      <imuName>torso::imu_sensor</imuName>
+
+      <!-- left hip: range [-1.0, 1.0] -->
+      <control channel="0">
+        <jointName>left_hip</jointName>
+        <useForce>1</useForce>
+        <multiplier>2.0</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/simple_humanoid/cmd_left_hip</cmd_topic>
+        <p_gain>2</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>1.0</cmd_max>
+        <cmd_min>-1.0</cmd_min>
+      </control>
+
+      <!-- left knee: range [0, 1.57] -->
+      <control channel="1">
+        <jointName>left_knee</jointName>
+        <useForce>1</useForce>
+        <multiplier>1.57</multiplier>
+        <offset>0</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/simple_humanoid/cmd_left_knee</cmd_topic>
+        <p_gain>2</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>1.57</cmd_max>
+        <cmd_min>0</cmd_min>
+      </control>
+
+      <!-- left ankle: range [-0.5, 0.5] -->
+      <control channel="2">
+        <jointName>left_ankle</jointName>
+        <useForce>1</useForce>
+        <multiplier>1.0</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/simple_humanoid/cmd_left_ankle</cmd_topic>
+        <p_gain>2</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>0.5</cmd_max>
+        <cmd_min>-0.5</cmd_min>
+      </control>
+
+      <!-- right hip: range [-1.0, 1.0] -->
+      <control channel="3">
+        <jointName>right_hip</jointName>
+        <useForce>1</useForce>
+        <multiplier>2.0</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/simple_humanoid/cmd_right_hip</cmd_topic>
+        <p_gain>2</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>1.0</cmd_max>
+        <cmd_min>-1.0</cmd_min>
+      </control>
+
+      <!-- right knee: range [0, 1.57] -->
+      <control channel="4">
+        <jointName>right_knee</jointName>
+        <useForce>1</useForce>
+        <multiplier>1.57</multiplier>
+        <offset>0</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/simple_humanoid/cmd_right_knee</cmd_topic>
+        <p_gain>2</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>1.57</cmd_max>
+        <cmd_min>0</cmd_min>
+      </control>
+
+      <!-- right ankle: range [-0.5, 0.5] -->
+      <control channel="5">
+        <jointName>right_ankle</jointName>
+        <useForce>1</useForce>
+        <multiplier>1.0</multiplier>
+        <offset>-0.5</offset>
+        <servo_min>1100</servo_min>
+        <servo_max>1900</servo_max>
+        <type>COMMAND</type>
+        <cmd_topic>/simple_humanoid/cmd_right_ankle</cmd_topic>
+        <p_gain>2</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0</d_gain>
+        <i_max>0</i_max>
+        <i_min>0</i_min>
+        <cmd_max>0.5</cmd_max>
+        <cmd_min>-0.5</cmd_min>
+      </control>
+    </plugin>
+
+    <!-- =========================
+         Gazebo joint position controllers
+         ========================= -->
+    <plugin
+      filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>left_hip</joint_name>
+      <topic>/simple_humanoid/cmd_left_hip</topic>
+      <p_gain>2</p_gain>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>left_knee</joint_name>
+      <topic>/simple_humanoid/cmd_left_knee</topic>
+      <p_gain>2</p_gain>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>left_ankle</joint_name>
+      <topic>/simple_humanoid/cmd_left_ankle</topic>
+      <p_gain>2</p_gain>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>right_hip</joint_name>
+      <topic>/simple_humanoid/cmd_right_hip</topic>
+      <p_gain>2</p_gain>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>right_knee</joint_name>
+      <topic>/simple_humanoid/cmd_right_knee</topic>
+      <p_gain>2</p_gain>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>right_ankle</joint_name>
+      <topic>/simple_humanoid/cmd_right_ankle</topic>
+      <p_gain>2</p_gain>
+    </plugin>
+
+  </model>
+</sdf>
