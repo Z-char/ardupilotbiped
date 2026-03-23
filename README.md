@@ -20,7 +20,6 @@ This folder is the standalone workspace for the ArduBiped GSoC effort.
    - `{your_path}/ardupilot/ArduBiped`
    - `{your_path}/ardupilot_gazebo/models/simple_biped`
    - `{your_path}/ardupilot_gazebo/worlds/simple_biped_world.sdf`
-   - `{your_path}/ardupilot_gazebo/config/simple_biped_lua.parm`
 3. See `scripts/run_sample.sh` as a template about how to sync and build.
 
 ## Notes
