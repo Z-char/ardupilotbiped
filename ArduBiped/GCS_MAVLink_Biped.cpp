@@ -27,7 +27,21 @@ uint8_t GCS_MAVLINK_Biped::send_available_mode(uint8_t) const
     return 0;
 }
 
+// TODO: add real msg_wind and msg_wheel_distance logic, currently used to make it work
 bool GCS_MAVLINK_Biped::try_send_message(enum ap_message id)
 {
-    return GCS_MAVLINK::try_send_message(id);
+    switch (id) {
+
+    case MSG_WHEEL_DISTANCE:
+        return true;
+        break;
+
+    case MSG_WIND:
+        return true;
+        break;
+
+    default:
+        return GCS_MAVLINK::try_send_message(id);
+    }
+    return true;
 }
