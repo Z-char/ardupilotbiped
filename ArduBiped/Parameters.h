@@ -33,4 +33,5 @@ public:
     static const struct AP_Param::GroupInfo var_info[];
 
     RC_Channels_Biped rc_channels;
+    SRV_Channels servo_channels;
 };

@@ -47,9 +47,13 @@ const AP_Param::Info Biped::var_info[] = {
 };
 
 const AP_Param::GroupInfo ParametersG2::var_info[] = {
+    // @Group: SERVO
+    // @Path: ../libraries/SRV_Channel/SRV_Channels.cpp
+    AP_SUBGROUPINFO(servo_channels, "SERVO", 1, ParametersG2, SRV_Channels),
+
     // @Group: RC
     // @Path: ../libraries/RC_Channel/RC_Channels_VarInfo.h
-    AP_SUBGROUPINFO(rc_channels, "RC", 1, ParametersG2, RC_Channels_Biped),
+    AP_SUBGROUPINFO(rc_channels, "RC", 2, ParametersG2, RC_Channels_Biped),
 
     AP_GROUPEND
 };

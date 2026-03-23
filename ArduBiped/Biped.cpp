@@ -69,6 +69,13 @@ void Biped::load_parameters(void)
 {
     AP_Param::setup_sketch_defaults();
     AP_Param::load_all();
+
+    SRV_Channels::set_default_function(CH_1, SRV_Channel::k_none);
+    SRV_Channels::set_default_function(CH_2, SRV_Channel::k_none);
+    SRV_Channels::set_default_function(CH_3, SRV_Channel::k_none);
+    SRV_Channels::set_default_function(CH_4, SRV_Channel::k_none);
+    SRV_Channels::set_default_function(CH_5, SRV_Channel::k_none);
+    SRV_Channels::set_default_function(CH_6, SRV_Channel::k_none);
 }
 
 void Biped::set_control_channels(void)

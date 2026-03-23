@@ -75,7 +75,6 @@ private:
     AP_Param param_loader;
     Parameters g;
     ParametersG2 g2;
-    SRV_Channels servo_channels;
     GCS_Biped _gcs;
     AP_Arming arming;
     static constexpr int8_t _failsafe_priorities[] = {
