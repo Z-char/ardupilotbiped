@@ -39,5 +39,21 @@ const AP_Param::Info Biped::var_info[] = {
     // @Path: ../libraries/AP_InertialSensor/AP_InertialSensor.cpp
     GOBJECT(ins, "INS", AP_InertialSensor),
 
+    // @Group: 
+    // @Path: Parameters.cpp
+    GOBJECT(g2, "", ParametersG2),
+
     AP_VAREND
 };
+
+const AP_Param::GroupInfo ParametersG2::var_info[] = {
+    // @Group: RC
+    // @Path: ../libraries/RC_Channel/RC_Channels_VarInfo.h
+    AP_SUBGROUPINFO(rc_channels, "RC", 1, ParametersG2, RC_Channels_Biped),
+
+    AP_GROUPEND
+};
+
+ParametersG2::ParametersG2(void)
+{
+}

@@ -34,6 +34,7 @@
 class Biped : public AP_Vehicle {
 public:
     friend class Parameters;
+    friend class ParametersG2;
 
     enum class ModeNumber : uint8_t {
         MANUAL = 0,
@@ -51,6 +52,7 @@ public:
                              uint8_t &task_count,
                              uint32_t &log_bit) override;
     GCS_Biped &gcs() { return _gcs; }
+    RC_Channels_Biped &rc() { return g2.rc_channels; }
 
     const AP_Int32 &get_log_bitmask() override { return g.log_bitmask; }
 #if HAL_LOGGING_ENABLED
@@ -72,6 +74,7 @@ public:
 private:
     AP_Param param_loader;
     Parameters g;
+    ParametersG2 g2;
     SRV_Channels servo_channels;
     GCS_Biped _gcs;
     AP_Arming arming;
