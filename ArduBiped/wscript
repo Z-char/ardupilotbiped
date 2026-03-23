@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+
+def build(bld):
+    vehicle = bld.path.name
+
+    # This is an initial scaffold only. The top-level waf vehicle list is not
+    # updated here yet, so adding this file does not change the global build.
+    bld.ap_stlib(
+        name=vehicle + '_libs',
+        ap_vehicle=vehicle,
+        ap_libraries=bld.ap_common_vehicle_libraries() + [
+            'APM_Control',
+            'AP_Mount',
+            'AP_Navigation',
+            'AC_AttitudeControl',
+            'AP_LTM_Telem',
+            'AP_Devo_Telem',
+        ],
+    )
+
+    bld.ap_program(
+        program_name='ardubiped',
+        program_groups=['bin', 'biped'],
+        use=vehicle + '_libs',
+        )
