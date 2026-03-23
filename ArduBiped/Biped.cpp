@@ -14,12 +14,7 @@
 */
 
 /*
-   This is the initial ArduBiped firmware scaffold.
-
-   The purpose of this file is to establish a Rover-style vehicle layout
-   early, before the first balance and gait controllers are implemented.
-
-   Please contribute your ideas! See https://ardupilot.org/dev for details
+   Minimal ArduBiped vehicle scaffold.
 */
 
 #include "Biped.h"
@@ -30,18 +25,32 @@
 
 const AP_HAL::HAL& hal = AP_HAL::get_HAL();
 
+constexpr int8_t Biped::_failsafe_priorities[];
+
 #define SCHED_TASK(func, rate_hz, _max_time_micros, _priority) SCHED_TASK_CLASS(Biped, &biped, func, rate_hz, _max_time_micros, _priority)
 
 const AP_Scheduler::Task Biped::scheduler_tasks[] = {
-    SCHED_TASK(ahrs_update,         400,    400,   6),
-    SCHED_TASK(update_current_mode, 400,    200,  12),
-    SCHED_TASK(set_servos,          400,    200,  15),
+    SCHED_TASK(ahrs_update,   400, 400,  6),
+    SCHED_TASK(manual_update, 100, 100, 12),
+    SCHED_TASK(servo_output,  100, 200, 15),
+    SCHED_TASK_CLASS(GCS, (GCS *)&biped.gcs(), update_receive, 400, 180, 18),
+    SCHED_TASK_CLASS(GCS, (GCS *)&biped.gcs(), update_send,    400, 550, 21),
 };
+
+#if HAL_LOGGING_ENABLED
+const LogStructure Biped::log_structure[] = {
+    LOG_COMMON_STRUCTURES,
+};
+
+uint8_t Biped::get_num_log_structures() const
+{
+    return ARRAY_SIZE(log_structure);
+}
+#endif
 
 Biped::Biped(void) :
     AP_Vehicle(),
-    param_loader(var_info),
-    control_mode(&mode_initializing)
+    param_loader(var_info)
 {
 }
 
@@ -62,50 +71,38 @@ void Biped::load_parameters(void)
 
 void Biped::set_control_channels(void)
 {
-    // TODO: Bind manual input channels for hips, knees, ankles and posture control.
+    SRV_Channels::upgrade_parameters();
+    AP::srv().enable_aux_servos();
 }
 
 void Biped::init_ardupilot()
 {
     load_parameters();
     set_control_channels();
+    notify.init();
+    battery.init();
+    barometer.init();
+    gps.init();
+    AP::compass().init();
+    startup_INS();
+    if (!set_mode(g.initial_mode, ModeReason::INITIALISED)) {
+        set_mode((uint8_t)ModeNumber::MANUAL, ModeReason::INITIALISED);
+    }
 }
 
 bool Biped::set_mode(const uint8_t new_mode, ModeReason)
 {
-    Mode *new_control_mode = nullptr;
-
-    switch ((Mode::Number)new_mode) {
-    case Mode::Number::MANUAL:
-        new_control_mode = &mode_manual;
-        break;
-    case Mode::Number::STAND:
-        new_control_mode = &mode_stand;
-        break;
-    case Mode::Number::INITIALISING:
-        new_control_mode = &mode_initializing;
-        break;
-    }
-
-    if (new_control_mode == nullptr) {
+    if (new_mode != (uint8_t)ModeNumber::MANUAL) {
         return false;
     }
-
-    if (!new_control_mode->enter()) {
-        return false;
-    }
-
-    if (control_mode != nullptr) {
-        control_mode->exit();
-    }
-    control_mode = new_control_mode;
+    control_mode = ModeNumber::MANUAL;
+    control_mode_reason = ModeReason::INITIALISED;
     return true;
 }
 
 uint32_t Biped::get_available_mode_enabled_mask() const
 {
-    return (1U << (uint8_t)Mode::Number::MANUAL) |
-           (1U << (uint8_t)Mode::Number::STAND);
+    return (1U << (uint8_t)ModeNumber::MANUAL);
 }
 
 bool Biped::get_wp_distance_m(float &distance) const
@@ -131,16 +128,26 @@ void Biped::ahrs_update()
     ahrs.update();
 }
 
-void Biped::update_current_mode()
+void Biped::startup_INS()
 {
-    if (control_mode != nullptr) {
-        control_mode->update();
-    }
+    ahrs.init();
+    ahrs.set_vehicle_class(AP_AHRS::VehicleClass::GROUND);
+    ins.init(scheduler.get_loop_rate_hz());
+    ahrs.reset();
 }
 
-void Biped::set_servos()
+void Biped::manual_update()
 {
-    // TODO: Push the current joint targets to six servo outputs.
+    set_likely_flying(false);
+}
+
+void Biped::servo_output()
+{
+    SRV_Channels::calc_pwm();
+    auto &srv = AP::srv();
+    srv.cork();
+    SRV_Channels::output_ch_all();
+    srv.push();
 }
 
 Biped biped;
