@@ -19,6 +19,8 @@
 
 #include "Biped.h"
 
+#include <AP_Avoidance/AP_Avoidance.h>
+
 #define FORCE_VERSION_H_INCLUDE
 #include "version.h"
 #undef FORCE_VERSION_H_INCLUDE
@@ -154,3 +156,10 @@ Biped biped;
 AP_Vehicle& vehicle = biped;
 
 AP_HAL_MAIN_CALLBACKS(&biped);
+
+#if AP_ADSB_AVOIDANCE_ENABLED
+AP_Avoidance *AP::ap_avoidance()
+{
+    return nullptr;
+}
+#endif
